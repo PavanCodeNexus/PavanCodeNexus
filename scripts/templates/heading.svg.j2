@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 64" width="830" height="64" role="img" aria-label="What I'm building">
+  <title>What I'm building</title>
+  <style>
+{{ font_css | safe }}
+    .h-main {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 44px;
+      font-weight: 400;
+      fill: {{ main_color }};
+    }
+    .h-accent {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 44px;
+      font-weight: 400;
+      font-style: italic;
+      fill: {{ accent_color }};
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.45; }
+    }
+    .h-dot { animation: dotPulse 2.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .h-dot { animation: none; }
+    }
+  </style>
+
+  <rect x="4" y="25" width="9" height="9" rx="2" fill="{{ accent_color }}" class="h-dot" />
+  <text x="22" y="45">
+    <tspan class="h-main">What I&#39;m </tspan><tspan class="h-accent">building</tspan>
+  </text>
+  <line x1="286" y1="31" x2="826" y2="31" stroke="{{ rule_color }}" stroke-width="1" />
+</svg>

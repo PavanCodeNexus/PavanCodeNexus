@@ -282,6 +282,30 @@ def render_tiles(env: Environment, content: dict, stats: dict, font_css: str) ->
     write_svg("tiles-row.svg", row_svg)
 
 
+def render_heading(env: Environment, font_css: str) -> None:
+    tmpl = env.get_template("heading.svg.j2")
+    # Light theme: navy serif + primary blue italic
+    write_svg(
+        "heading-building-light.svg",
+        tmpl.render(
+            font_css=font_css,
+            main_color="#0A1640",
+            accent_color="#0B3DFF",
+            rule_color="#DFDBD0",
+        ),
+    )
+    # Dark theme: crisp off-white serif + luminous periwinkle-blue italic
+    write_svg(
+        "heading-building-dark.svg",
+        tmpl.render(
+            font_css=font_css,
+            main_color="#F4F6FB",
+            accent_color="#7B93FF",
+            rule_color="#2A3142",
+        ),
+    )
+
+
 def render_projects(env: Environment, content: dict, font_css: str) -> None:
     tmpl = env.get_template("project.svg.j2")
     for idx, project in enumerate(content["projects"], start=1):
@@ -316,6 +340,7 @@ def main() -> int:
         render_heatmap(env, stats, font_css)
         render_stats(env, stats, font_css)
         render_tiles(env, content, stats, font_css)
+        render_heading(env, font_css)
         render_projects(env, content, font_css)
         return 0
     except Exception as exc:

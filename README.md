@@ -6,7 +6,13 @@
   <a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tiles-row.svg" alt="Now building: UPTIME · 16 public repos · Say hello" width="830" /></a>
 </div>
 
-### What I'm building
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/heading-building-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/heading-building-light.svg" />
+    <img src="assets/heading-building-light.svg" alt="What I'm building" width="830" />
+  </picture>
+</div>
 
 <p align="center">
   <a href="https://github.com/PavanCodeNexus/campaign-budget-agent"><img src="assets/project-card-1.svg" alt="campaign-budget-agent" width="408" /></a><a href="https://github.com/PavanCodeNexus/SkillSift"><img src="assets/project-card-2.svg" alt="SkillSift" width="408" /></a><br />
