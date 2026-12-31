@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "name": "Pavan B C",
+    "first_name": "Pavan",
+    "accent_name": "B C",
+    "username": "PavanCodeNexus",
+    "role_label": "CSE STUDENT & AI BUILDER",
+    "tagline": "Stay curious and explore the unknown.",
+    "college": "Dayananda Sagar Academy of Technology and Management, Bengaluru",
+    "github_url": "https://github.com/PavanCodeNexus",
+    "portfolio_url": "https://pavancodenexus.github.io/portfolio",
+    "linkedin_url": "https://www.linkedin.com/in/pavan-b-c-313b83385"
+  },
+  "now_building": {
+    "label": "NOW BUILDING",
+    "title": "AskAnything",
+    "subtitle": "Multimodal RAG for PDFs, links, video & voice."
+  },
+  "build_tile": {
+    "label": "BUILD",
+    "subtitle": "Public non-fork repos on GitHub."
+  },
+  "say_hello": {
+    "label": "SAY HELLO",
+    "title": "Let's talk",
+    "subtitle": "Collabs, internships & ideas on LinkedIn."
+  },
+  "projects": [
+    {
+      "name": "campaign-budget-agent",
+      "description": "AI agent that allocates remaining client ad budgets across eligible placements using A/B evidence and creative analysis.",
+      "accent_color": "#0B3DFF",
+      "repo_url": "https://github.com/PavanCodeNexus/campaign-budget-agent"
+    },
+    {
+      "name": "SkillSift",
+      "description": "AI course finder that ranks the best YouTube videos with a Groq LLM and builds notes for placement prep.",
+      "accent_color": "#0A1640",
+      "repo_url": "https://github.com/PavanCodeNexus/SkillSift"
+    },
+    {
+      "name": "Stock AI Agent",
+      "description": "Multi-agent platform for the Indian stock market: screening, portfolio tracking and research.",
+      "accent_color": "#8FA3FF",
+      "repo_url": "https://github.com/PavanCodeNexus/stock-ai-agent"
+    },
+    {
+      "name": "Varsha Twin",
+      "description": "Physics-guided neural climate digital twin of India with 10-day monsoon forecasts and what-if simulation.",
+      "accent_color": "#0B3DFF",
+      "repo_url": "https://github.com/PavanCodeNexus/VarshaTwin"
+    },
+    {
+      "name": "AskAnything",
+      "description": "Multimodal RAG assistant: PDF, URL, YouTube, image and voice input with multilingual answers.",
+      "accent_color": "#0A1640",
+      "repo_url": "https://github.com/PavanCodeNexus/AskAnything"
+    },
+    {
+      "name": "Niyam",
+      "description": "Agentic AI that tracks new government rules, explains them simply and alerts users to state and central changes.",
+      "accent_color": "#8FA3FF",
+      "repo_url": "https://github.com/PavanCodeNexus/niyam"
+    }
+  ]
+}

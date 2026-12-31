@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 272" width="830" height="272" role="img" aria-label="Contribution statistics">
+  <title>Contribution statistics — last 12 months</title>
+  <style>
+{{ font_css | safe }}
+    .label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      fill: #0A1640;
+    }
+    .big-num {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 72px;
+      fill: #0A1640;
+    }
+    .sub {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      fill: #646976;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      fill: #646976;
+    }
+    .stat-val {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 28px;
+      fill: #0A1640;
+    }
+    .stat-val-accent {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 28px;
+      font-style: italic;
+      fill: #0B3DFF;
+    }
+    .bar-val {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9px;
+      fill: #4A4E5A;
+    }
+    .bar-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #646976;
+    }
+    .bar-label-current {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #0B3DFF;
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="829" height="271" rx="16" ry="16" fill="#FAF8F3" stroke="#DFDBD0" stroke-width="1" />
+
+  <!-- Left column: total & key metrics -->
+  <rect x="36" y="28" width="7" height="7" rx="1.5" fill="#0B3DFF" />
+  <text x="50" y="35" class="label">CONTRIBUTIONS</text>
+
+  <text x="36" y="106" class="big-num">{{ total_formatted }}</text>
+  <text x="36" y="128" class="sub">in the last 12 months</text>
+
+  <line x1="36" y1="146" x2="296" y2="146" stroke="#E4E0D5" stroke-width="1" />
+
+  <!-- 2x2 metric grid -->
+  <text x="36" y="168" class="stat-label">CURRENT STREAK</text>
+  <text x="36" y="196" class="stat-val-accent">{{ stats.current_streak }} days</text>
+
+  <text x="178" y="168" class="stat-label">LONGEST STREAK</text>
+  <text x="178" y="196" class="stat-val">{{ stats.longest_streak }} days</text>
+
+  <text x="36" y="224" class="stat-label">ACTIVE DAYS</text>
+  <text x="36" y="250" class="stat-val">{{ stats.active_days }}/{{ stats.total_days }}</text>
+
+  <text x="178" y="224" class="stat-label">BUSIEST DAY</text>
+  <text x="178" y="250" class="stat-val">{{ stats.busiest_day.count }} <tspan class="sub">({{ busiest_short }})</tspan></text>
+
+  <!-- Vertical divider -->
+  <line x1="322" y1="28" x2="322" y2="244" stroke="#E4E0D5" stroke-width="1" />
+
+  <!-- Right column: 12-month bar chart -->
+  <text x="350" y="35" class="label">MONTHLY ACTIVITY</text>
+  <text x="794" y="35" text-anchor="end" class="sub">Last 12 calendar months</text>
+
+  <!-- Baseline -->
+  <line x1="350" y1="224" x2="794" y2="224" stroke="#DFDBD0" stroke-width="1" />
+
+  {% for bar in bars %}
+  <rect x="{{ bar.x }}" y="{{ bar.y }}" width="26" height="{{ bar.height }}" rx="4" ry="4" fill="{{ bar.color }}">
+    <title>{{ bar.month }}: {{ bar.count }} contributions</title>
+  </rect>
+  <text x="{{ bar.cx }}" y="{{ bar.y - 6 }}" text-anchor="middle" class="bar-val">{{ bar.count }}</text>
+  <text x="{{ bar.cx }}" y="242" text-anchor="middle" class="{{ 'bar-label-current' if bar.is_current else 'bar-label' }}">{{ bar.label }}</text>
+  {% endfor %}
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 300" width="830" height="300" role="img" aria-label="{{ profile.name }} - {{ profile.role_label }}">
+  <title>{{ profile.name }} — {{ profile.role_label }}</title>
+  <style>
+{{ font_css | safe }}
+    .label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 1.8px;
+      fill: #0A1640;
+    }
+    .hero-name {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 84px;
+      font-weight: 400;
+      fill: #0A1640;
+    }
+    .hero-accent {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 84px;
+      font-weight: 400;
+      font-style: italic;
+      fill: #0B3DFF;
+    }
+    .tagline {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 400;
+      fill: #4A4E5A;
+    }
+    .profile-link {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 400;
+      fill: #0B3DFF;
+    }
+    .portrait {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 7px;
+      font-weight: 400;
+      fill: #DCE4FF;
+    }
+  </style>
+
+  <!-- Cream card background with thin border for light & dark GitHub themes -->
+  <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" fill="#FAF8F3" stroke="#DFDBD0" stroke-width="1" />
+
+  <!-- Role label -->
+  <rect x="48" y="56" width="8" height="8" rx="1.5" fill="#0B3DFF" />
+  <text x="64" y="64" class="label">{{ profile.role_label | e }}</text>
+
+  <!-- Display name -->
+  <text x="48" y="156">
+    <tspan class="hero-name">{{ profile.first_name | e }} </tspan><tspan class="hero-accent">{{ profile.accent_name | e }}</tspan>
+  </text>
+
+  <!-- Tagline -->
+  <text x="48" y="198" class="tagline">{{ profile.tagline | e }}</text>
+
+  <!-- Subtle rule & profile link -->
+  <line x1="48" y1="224" x2="188" y2="224" stroke="#DFDBD0" stroke-width="1" />
+  <text x="48" y="248" class="profile-link">github.com/{{ profile.username | e }}</text>
+
+  {% if portrait_lines %}
+  <!-- Navy frame for ASCII portrait (matches dark-background photo cleanly) -->
+  <rect x="526" y="16" width="276" height="268" rx="12" ry="12" fill="#0A1640" />
+  <g transform="translate(538, 24)">
+    {% for line in portrait_lines %}
+    <text x="0" y="{{ '%.1f' | format(7.0 + loop.index0 * 8.4) }}" class="portrait" xml:space="preserve">{{ line | e }}</text>
+    {% endfor %}
+  </g>
+  {% endif %}
+</svg>

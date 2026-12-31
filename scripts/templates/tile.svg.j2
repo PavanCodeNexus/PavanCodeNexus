@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 154" width="266" height="154" role="img" aria-label="{{ label }}: {{ title }}">
+  <title>{{ label }} — {{ title }}</title>
+  <style>
+{{ font_css | safe }}
+    .tile-label {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.6px;
+      fill: {{ label_color }};
+    }
+    .tile-title {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: {{ title_size }}px;
+      fill: {{ text_color }};
+    }
+    .tile-sub {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      fill: {{ sub_color }};
+    }
+  </style>
+
+  <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" fill="{{ bg_color }}" stroke="{{ border_color }}" stroke-width="1" />
+
+  <rect x="22" y="22" width="7" height="7" rx="1.5" fill="{{ bullet_color }}" />
+  <text x="36" y="29" class="tile-label">{{ label }}</text>
+
+  <text x="22" y="{{ title_y }}" class="tile-title">{{ title }}</text>
+
+  {% for line in subtitle_lines %}
+  <text x="22" y="{{ 112 + loop.index0 * 16 }}" class="tile-sub">{{ line }}</text>
+  {% endfor %}
+</svg>

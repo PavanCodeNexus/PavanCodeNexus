@@ -1,0 +1,49 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/**"
+      - "data/content.json"
+      - "data/portrait.txt"
+      - "fonts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Verify GH_STATS_TOKEN secret
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+        run: |
+          if [ -z "$GH_STATS_TOKEN" ]; then
+            echo "::error::Missing GH_STATS_TOKEN repository secret. Create a GitHub token with read:user scope and add it under Settings -> Secrets and variables -> Actions -> GH_STATS_TOKEN."
+            exit 1
+          fi
+      - run: python scripts/fetch_stats.py
+        env:
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+      - run: python scripts/render_cards.py
+      - name: Commit changes
+        run: |
+          git config user.name "profile-bot"
+          git config user.email "profile-bot@users.noreply.github.com"
+          git add assets/*.svg data/stats.json
+          git diff --cached --quiet || git commit -m "Update profile cards"
+          git push
