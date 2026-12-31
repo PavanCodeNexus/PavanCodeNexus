@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 150" width="266" height="150" role="img" aria-label="{{ label }}: {{ title }}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 176" width="268" height="176" role="img" aria-label="{{ label }}: {{ title }}">
   <title>{{ label }} — {{ title }}</title>
   <defs>
     <clipPath id="tile-clip">
-      <rect x="0.5" y="0.5" width="265" height="149" rx="16" ry="16" />
+      <rect x="0" y="0" width="268" height="176" rx="18" ry="18" />
     </clipPath>
     <linearGradient id="tile-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
@@ -10,8 +10,8 @@
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
     <radialGradient id="tile-glow" cx="92%" cy="10%" r="65%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="0%" stop-color="{{ glow_color | default('#FFFFFF') }}" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="{{ glow_color | default('#FFFFFF') }}" stop-opacity="0" />
     </radialGradient>
   </defs>
   <style>
@@ -19,7 +19,7 @@
     .tile-label {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       fill: {{ label_color }};
     }
     .tile-title {
@@ -29,33 +29,88 @@
     }
     .tile-sub {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13.5px;
+      font-size: 13px;
       fill: {{ sub_color }};
     }
     @keyframes sheenSweep {
-      0%   { transform: translateX(-180px) skewX(-22deg); }
-      35%  { transform: translateX(420px) skewX(-22deg); }
-      100% { transform: translateX(420px) skewX(-22deg); }
+      0%   { transform: translateX(-220px) skewX(-22deg); }
+      30%  { transform: translateX(460px) skewX(-22deg); }
+      100% { transform: translateX(460px) skewX(-22deg); }
     }
-    .sheen { animation: sheenSweep 6s ease-in-out {{ sheen_delay | default('0.4') }}s infinite; }
+    @keyframes radarPing {
+      0%   { transform: scale(0.35); opacity: 0.65; }
+      100% { transform: scale(1.7);  opacity: 0; }
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.92); opacity: 0.28; }
+      50%      { transform: scale(1.12); opacity: 0.52; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.35; }
+    }
+    @keyframes cardRise {
+      from { opacity: 0.25; transform: translateY(12px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    .rise-tile { animation: cardRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) {{ rise_delay | default('0.32') }}s both; }
+    .sheen { animation: sheenSweep 6.5s ease-in-out {{ sheen_delay | default('0.4') }}s infinite; }
+    .ping-a, .ping-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPing 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .ping-b { animation-delay: 1.6s; }
+    .orbit {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: slowSpin 14s linear infinite;
+    }
+    .halo-a, .halo-b {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: breathe 4.2s ease-in-out infinite;
+    }
+    .halo-b { animation-delay: 1.4s; }
+    .live-dot { animation: dotPulse 2s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .sheen { animation: none; }
+      .rise-tile, .sheen, .ping-a, .ping-b, .orbit, .halo-a, .halo-b, .live-dot { animation: none; opacity: 1; transform: none; }
     }
   </style>
 
-  <g clip-path="url(#tile-clip)">
-    <rect x="0.5" y="0.5" width="265" height="149" rx="16" ry="16" fill="{{ bg_color }}" />
-    <rect x="0" y="0" width="266" height="150" fill="url(#tile-glow)" />
-    <rect x="0" y="0" width="90" height="150" fill="url(#tile-sheen)" class="sheen" />
+  <g class="rise-tile">
+    <g clip-path="url(#tile-clip)">
+      <rect x="0" y="0" width="268" height="176" rx="18" ry="18" fill="{{ bg_color }}" />
+      <rect x="0" y="0" width="268" height="176" fill="url(#tile-glow)" />
+      {% if effect == 'radar' %}
+      <circle cx="230" cy="40" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" class="ping-a" />
+      <circle cx="230" cy="40" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" class="ping-b" />
+      <circle cx="230" cy="40" r="5" fill="#FFFFFF" class="live-dot" />
+      {% elif effect == 'orbit' %}
+      <g class="orbit">
+        <circle cx="227" cy="46" r="38" fill="none" stroke="#8FA3FF" stroke-opacity="0.48" stroke-width="1.5" stroke-dasharray="6 8" />
+        <circle cx="265" cy="46" r="3.5" fill="#8FA3FF" />
+      </g>
+      <circle cx="227" cy="46" r="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1" />
+      {% elif effect == 'halo' %}
+      <circle cx="230" cy="44" r="34" fill="#FFFFFF" class="halo-a" />
+      <circle cx="204" cy="60" r="22" fill="#0A1640" fill-opacity="0.18" class="halo-b" />
+      {% endif %}
+      <rect x="-120" y="0" width="100" height="176" fill="url(#tile-sheen)" class="sheen" />
+    </g>
+    <rect x="1" y="1" width="266" height="174" rx="17" ry="17" fill="none" stroke="#FFFFFF" stroke-opacity="{{ inner_stroke_opacity | default('0.28') }}" stroke-width="1" />
+
+    <rect x="20" y="22" width="8" height="8" rx="1.5" fill="{{ bullet_color }}" />
+    <text x="36" y="31" class="tile-label">{{ label }}</text>
+
+    <text x="20" y="{{ title_y }}" class="tile-title">{{ title }}</text>
+
+    {% for line in subtitle_lines %}
+    <text x="20" y="{{ 132 + loop.index0 * 19 }}" class="tile-sub">{{ line }}</text>
+    {% endfor %}
   </g>
-  <rect x="1.5" y="1.5" width="263" height="147" rx="15" ry="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
-
-  <rect x="16" y="18" width="8" height="8" rx="1.5" fill="{{ bullet_color }}" />
-  <text x="31" y="27" class="tile-label">{{ label }}</text>
-
-  <text x="16" y="{{ title_y }}" class="tile-title">{{ title }}</text>
-
-  {% for line in subtitle_lines %}
-  <text x="16" y="{{ 112 + loop.index0 * 19 }}" class="tile-sub">{{ line }}</text>
-  {% endfor %}
 </svg>

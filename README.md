@@ -3,7 +3,7 @@
   <img src="assets/proof-of-work.svg" alt="Proof of work — 12-month contribution heatmap" width="830" />
   <img src="assets/stats.svg" alt="Contribution statistics — last 12 months" width="830" />
   <br />
-  <a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tiles-row.svg" alt="Now building: UPTIME · 16 public repos · Say hello" width="830" /></a>
+  <img src="assets/tile-now-building.svg" alt="Now building: UPTIME" width="32%" /><a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tile-build.svg" alt="Build: 16 public non-fork repos on GitHub" width="32%" /></a><a href="https://www.linkedin.com/in/pavan-b-c-313b83385"><img src="assets/tile-hello.svg" alt="Say hello on LinkedIn" width="32%" /></a>
 </div>
 
 <div align="center">
