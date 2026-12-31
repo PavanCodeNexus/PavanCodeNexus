@@ -297,6 +297,7 @@ def render_projects(env: Environment, content: dict, font_css: str) -> None:
             project=project,
             index_label=f"{idx:02d}",
             desc_lines=desc_lines,
+            anim_delay=f"{0.08 + (idx - 1) * 0.08:.2f}",
         )
         write_svg(f"project-card-{idx}.svg", svg)
 
