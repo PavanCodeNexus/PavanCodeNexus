@@ -309,7 +309,7 @@ def render_heading(env: Environment, font_css: str) -> None:
 def render_projects(env: Environment, content: dict, font_css: str) -> None:
     tmpl = env.get_template("project.svg.j2")
     for idx, project in enumerate(content["projects"], start=1):
-        desc_lines = textwrap.wrap(project.get("description", ""), width=50)[:2]
+        desc_lines = textwrap.wrap(project.get("description", ""), width=39)[:2]
         svg = tmpl.render(
             font_css=font_css,
             project=project,

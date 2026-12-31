@@ -32,37 +32,37 @@
   "projects": [
     {
       "name": "campaign-budget-agent",
-      "description": "AI agent allocating ad budgets across placements using A/B evidence and creative data.",
+      "description": "AI agent optimizing ad budgets using A/B data and creative analysis.",
       "accent_color": "#0B3DFF",
       "repo_url": "https://github.com/PavanCodeNexus/campaign-budget-agent"
     },
     {
       "name": "SkillSift",
-      "description": "AI course finder ranking top YouTube videos with Groq LLM and building study notes.",
+      "description": "Ranks top YouTube courses with Groq LLM and builds study notes.",
       "accent_color": "#0A1640",
       "repo_url": "https://github.com/PavanCodeNexus/SkillSift"
     },
     {
       "name": "Stock AI Agent",
-      "description": "Multi-agent platform for the Indian stock market: screening, portfolio tracking and research.",
+      "description": "Multi-agent Indian stock screener, tracker, and research tool.",
       "accent_color": "#8FA3FF",
       "repo_url": "https://github.com/PavanCodeNexus/stock-ai-agent"
     },
     {
       "name": "Varsha Twin",
-      "description": "Neural climate digital twin of India for 10-day monsoon forecasts and simulations.",
+      "description": "India climate digital twin for 10-day monsoon forecasts.",
       "accent_color": "#0B3DFF",
       "repo_url": "https://github.com/PavanCodeNexus/VarshaTwin"
     },
     {
       "name": "AskAnything",
-      "description": "Multimodal RAG assistant: PDF, URL, YouTube, image and voice input with multilingual answers.",
+      "description": "Multimodal RAG for PDFs, links, YouTube, images, and voice.",
       "accent_color": "#0A1640",
       "repo_url": "https://github.com/PavanCodeNexus/AskAnything"
     },
     {
       "name": "Niyam",
-      "description": "Agentic AI tracking government rules, explaining them simply, and alerting users.",
+      "description": "Tracks new govt rules, explains them simply, and sends alerts.",
       "accent_color": "#8FA3FF",
       "repo_url": "https://github.com/PavanCodeNexus/niyam"
     }
