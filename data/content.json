@@ -13,8 +13,8 @@
   },
   "now_building": {
     "label": "NOW BUILDING",
-    "title": "AskAnything",
-    "subtitle": "Multimodal RAG for PDFs, links, video & voice."
+    "title": "UPTIME",
+    "subtitle": "AI-assisted technician dispatch platform."
   },
   "build_tile": {
     "label": "BUILD",

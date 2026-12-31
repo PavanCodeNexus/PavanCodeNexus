@@ -250,8 +250,9 @@ def render_tiles(env: Environment, content: dict, stats: dict, font_css: str) ->
             "label_color": "#D7E0FF",
             "sub_color": "#E5EBFF",
             "bullet_color": "#FFFFFF",
-            "title_size": 42,
+            "title_size": 46,
             "title_y": 82,
+            "sheen_delay": "0.6",
         },
         {
             "filename": "tile-build.svg",
@@ -266,6 +267,7 @@ def render_tiles(env: Environment, content: dict, stats: dict, font_css: str) ->
             "bullet_color": "#8FA3FF",
             "title_size": 58,
             "title_y": 88,
+            "sheen_delay": "1.6",
         },
         {
             "filename": "tile-hello.svg",
@@ -280,6 +282,7 @@ def render_tiles(env: Environment, content: dict, stats: dict, font_css: str) ->
             "bullet_color": "#0A1640",
             "title_size": 46,
             "title_y": 84,
+            "sheen_delay": "2.6",
         },
     ]
 
@@ -297,7 +300,7 @@ def render_projects(env: Environment, content: dict, font_css: str) -> None:
             project=project,
             index_label=f"{idx:02d}",
             desc_lines=desc_lines,
-            anim_delay=f"{0.08 + (idx - 1) * 0.08:.2f}",
+            anim_delay=f"{(idx - 1) * 0.9:.2f}",
         )
         write_svg(f"project-card-{idx}.svg", svg)
 

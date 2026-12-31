@@ -1,5 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 246" width="830" height="246" role="img" aria-label="Proof of work contribution heatmap">
   <title>Proof of work — 12-month contribution heatmap</title>
+  <defs>
+    <clipPath id="heat-clip">
+      <rect x="0.5" y="0.5" width="829" height="245" rx="16" ry="16" />
+    </clipPath>
+    <linearGradient id="heat-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="60%" stop-color="#F8F6F0" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#EEF1FB" stop-opacity="0.94" />
+    </linearGradient>
+    <radialGradient id="heat-orb" cx="88%" cy="15%" r="48%">
+      <stop offset="0%" stop-color="#8FA3FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#8FA3FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="heat-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
   <style>
 {{ font_css | safe }}
     .label {
@@ -29,56 +48,56 @@
       font-size: 9.5px;
       fill: #646976;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
+    @keyframes sheenSweep {
+      0%   { transform: translateX(-320px) skewX(-22deg); }
+      36%  { transform: translateX(1080px) skewX(-22deg); }
+      100% { transform: translateX(1080px) skewX(-22deg); }
     }
-    @keyframes cellReveal {
-      from { opacity: 0; }
-      to   { opacity: 1; }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.4; }
     }
-    .anim-head { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
-    .anim-grid { opacity: 0; animation: cellReveal 0.85s ease-out 0.25s forwards; }
-    .anim-foot { opacity: 0; animation: fadeUp 0.5s ease-out 0.55s forwards; }
+    .sheen { animation: sheenSweep 7s ease-in-out 1.4s infinite; }
+    .dot-pulse { animation: dotPulse 2.4s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .anim-head, .anim-grid, .anim-foot { opacity: 1; animation: none; }
+      .sheen, .dot-pulse { animation: none; }
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="829" height="245" rx="16" ry="16" fill="#FAF8F3" stroke="#DFDBD0" stroke-width="1" />
+  <g clip-path="url(#heat-clip)">
+    <rect x="0.5" y="0.5" width="829" height="245" rx="16" ry="16" fill="url(#heat-glass)" />
+    <rect x="0" y="0" width="830" height="246" fill="url(#heat-orb)" />
+    <rect x="0" y="0" width="160" height="246" fill="url(#heat-sheen)" class="sheen" />
+  </g>
+  <rect x="1.5" y="1.5" width="827" height="243" rx="15" ry="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="829" height="245" rx="16" ry="16" fill="none" stroke="#D5D2CA" stroke-width="1" />
 
   <!-- Header -->
-  <g class="anim-head">
-    <rect x="36" y="28" width="7" height="7" rx="1.5" fill="#0B3DFF" />
-    <text x="50" y="35" class="label">PROOF OF WORK</text>
-    <text x="794" y="35" text-anchor="end" class="meta">Refreshed every morning</text>
+  <rect x="36" y="28" width="7" height="7" rx="1.5" fill="#0B3DFF" class="dot-pulse" />
+  <text x="50" y="35" class="label">PROOF OF WORK</text>
+  <text x="794" y="35" text-anchor="end" class="meta">Refreshed every morning</text>
 
-    <text x="36" y="68">
-      <tspan class="heading">Contribution </tspan><tspan class="heading-accent">heatmap</tspan>
-    </text>
-  </g>
+  <text x="36" y="68">
+    <tspan class="heading">Contribution </tspan><tspan class="heading-accent">heatmap</tspan>
+  </text>
 
-  <g class="anim-grid">
-    <!-- Month labels -->
-    {% for ml in month_labels %}
-    <text x="{{ ml.x }}" y="94" class="month-label">{{ ml.label }}</text>
-    {% endfor %}
+  <!-- Month labels -->
+  {% for ml in month_labels %}
+  <text x="{{ ml.x }}" y="94" class="month-label">{{ ml.label }}</text>
+  {% endfor %}
 
-    <!-- Heatmap grid: 53 cols x 7 rows -->
-    {% for cell in cells %}
-    <rect x="{{ cell.x }}" y="{{ cell.y }}" width="11.5" height="11.5" rx="2.5" ry="2.5" fill="{{ cell.color }}">
-      <title>{{ cell.date }}: {{ cell.count }} contribution{% if cell.count != 1 %}s{% endif %}</title>
-    </rect>
-    {% endfor %}
-  </g>
+  <!-- Heatmap grid: 53 cols x 7 rows -->
+  {% for cell in cells %}
+  <rect x="{{ cell.x }}" y="{{ cell.y }}" width="11.5" height="11.5" rx="2.5" ry="2.5" fill="{{ cell.color }}">
+    <title>{{ cell.date }}: {{ cell.count }} contribution{% if cell.count != 1 %}s{% endif %}</title>
+  </rect>
+  {% endfor %}
 
   <!-- Legend -->
-  <g class="anim-foot">
-    <text x="36" y="224" class="meta">Quartile scale across active days</text>
-    <text x="688" y="224" text-anchor="end" class="meta">Less</text>
-    {% for swatch in legend_colors %}
-    <rect x="{{ 696 + loop.index0 * 14 }}" y="214.5" width="11" height="11" rx="2.5" ry="2.5" fill="{{ swatch }}" />
-    {% endfor %}
-    <text x="772" y="224" class="meta">More</text>
-  </g>
+  <text x="36" y="224" class="meta">Quartile scale across active days</text>
+  <text x="688" y="224" text-anchor="end" class="meta">Less</text>
+  {% for swatch in legend_colors %}
+  <rect x="{{ 696 + loop.index0 * 14 }}" y="214.5" width="11" height="11" rx="2.5" ry="2.5" fill="{{ swatch }}" />
+  {% endfor %}
+  <text x="772" y="224" class="meta">More</text>
 </svg>

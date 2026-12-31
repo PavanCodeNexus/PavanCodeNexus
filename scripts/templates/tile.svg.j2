@@ -1,5 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 154" width="266" height="154" role="img" aria-label="{{ label }}: {{ title }}">
   <title>{{ label }} — {{ title }}</title>
+  <defs>
+    <clipPath id="tile-clip">
+      <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" />
+    </clipPath>
+    <linearGradient id="tile-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="tile-glow" cx="92%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
   <style>
 {{ font_css | safe }}
     .tile-label {
@@ -18,9 +32,24 @@
       font-size: 11px;
       fill: {{ sub_color }};
     }
+    @keyframes sheenSweep {
+      0%   { transform: translateX(-180px) skewX(-22deg); }
+      35%  { transform: translateX(420px) skewX(-22deg); }
+      100% { transform: translateX(420px) skewX(-22deg); }
+    }
+    .sheen { animation: sheenSweep 6s ease-in-out {{ sheen_delay | default('0.4') }}s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .sheen { animation: none; }
+    }
   </style>
 
-  <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" fill="{{ bg_color }}" stroke="{{ border_color }}" stroke-width="1" />
+  <g clip-path="url(#tile-clip)">
+    <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" fill="{{ bg_color }}" />
+    <rect x="0" y="0" width="266" height="154" fill="url(#tile-glow)" />
+    <rect x="0" y="0" width="90" height="154" fill="url(#tile-sheen)" class="sheen" />
+  </g>
+  <rect x="1.5" y="1.5" width="263" height="151" rx="15" ry="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" fill="none" stroke="{{ border_color }}" stroke-width="1" />
 
   <rect x="22" y="22" width="7" height="7" rx="1.5" fill="{{ bullet_color }}" />
   <text x="36" y="29" class="tile-label">{{ label }}</text>

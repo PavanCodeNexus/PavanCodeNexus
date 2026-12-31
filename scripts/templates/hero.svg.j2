@@ -1,5 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 300" width="830" height="300" role="img" aria-label="{{ profile.name }} - {{ profile.role_label }}">
   <title>{{ profile.name }} — {{ profile.role_label }}</title>
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" />
+    </clipPath>
+    <linearGradient id="glass-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#F8F6F0" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#EEF0FA" stop-opacity="0.94" />
+    </linearGradient>
+    <radialGradient id="orb-blue" cx="18%" cy="15%" r="52%">
+      <stop offset="0%" stop-color="#0B3DFF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0B3DFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orb-peri" cx="55%" cy="95%" r="48%">
+      <stop offset="0%" stop-color="#8FA3FF" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#8FA3FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
   <style>
 {{ font_css | safe }}
     .label {
@@ -40,58 +63,56 @@
       font-weight: 400;
       fill: #DCE4FF;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
+    @keyframes blinkCursor {
+      0%, 49%   { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
+    @keyframes sheenSweep {
+      0%   { transform: translateX(-360px) skewX(-22deg); }
+      38%  { transform: translateX(1080px) skewX(-22deg); }
+      100% { transform: translateX(1080px) skewX(-22deg); }
     }
-    .anim-label { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards; }
-    .anim-name  { opacity: 0; animation: fadeUp 0.7s  cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards; }
-    .anim-tag   { opacity: 0; animation: fadeUp 0.6s  cubic-bezier(0.22, 1, 0.36, 1) 0.30s forwards; }
-    .anim-link  { opacity: 0; animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards; }
-    .anim-port  { opacity: 0; animation: fadeIn 0.8s  ease-out 0.28s forwards; }
+    .cursor-blink { animation: blinkCursor 1.05s steps(1, end) infinite; }
+    .sheen { animation: sheenSweep 6.5s ease-in-out 0.2s infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .anim-label, .anim-name, .anim-tag, .anim-link, .anim-port {
-        opacity: 1; animation: none;
-      }
+      .cursor-blink, .sheen { animation: none; }
     }
   </style>
 
-  <!-- Cream card background with thin border for light & dark GitHub themes -->
-  <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" fill="#FAF8F3" stroke="#DFDBD0" stroke-width="1" />
+  <!-- Frosted glassmorphism card -->
+  <g clip-path="url(#hero-clip)">
+    <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" fill="url(#glass-bg)" />
+    <rect x="0" y="0" width="830" height="300" fill="url(#orb-blue)" />
+    <rect x="0" y="0" width="830" height="300" fill="url(#orb-peri)" />
+    <rect x="0" y="0" width="180" height="300" fill="url(#sheen-grad)" class="sheen" />
+  </g>
+  <rect x="1.5" y="1.5" width="827" height="297" rx="15" ry="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" fill="none" stroke="#D5D2CA" stroke-width="1" />
 
   <!-- Role label -->
-  <g class="anim-label">
-    <rect x="48" y="56" width="8" height="8" rx="1.5" fill="#0B3DFF" />
-    <text x="64" y="64" class="label">{{ profile.role_label | e }}</text>
-  </g>
+  <rect x="48" y="56" width="8" height="8" rx="1.5" fill="#0B3DFF" />
+  <text x="64" y="64" class="label">{{ profile.role_label | e }}</text>
 
-  <!-- Display name -->
-  <text x="48" y="156" class="anim-name">
+  <!-- Display name (immediately visible) -->
+  <text x="48" y="156">
     <tspan class="hero-name">{{ profile.first_name | e }} </tspan><tspan class="hero-accent">{{ profile.accent_name | e }}</tspan>
   </text>
 
   <!-- Tagline -->
-  <text x="48" y="198" class="tagline anim-tag">{{ profile.tagline | e }}</text>
+  <text x="48" y="198" class="tagline">{{ profile.tagline | e }}</text>
 
-  <!-- Subtle rule & profile link -->
-  <g class="anim-link">
-    <line x1="48" y1="224" x2="188" y2="224" stroke="#DFDBD0" stroke-width="1" />
-    <text x="48" y="248" class="profile-link">github.com/{{ profile.username | e }}</text>
-  </g>
+  <!-- Subtle rule & profile link with blinking terminal cursor -->
+  <line x1="48" y1="224" x2="188" y2="224" stroke="#CFD4E6" stroke-width="1" />
+  <text x="48" y="248" class="profile-link">github.com/{{ profile.username | e }}</text>
+  <rect x="232" y="236" width="6.5" height="14" rx="1" fill="#0B3DFF" class="cursor-blink" />
 
   {% if portrait_lines %}
   <!-- Navy frame for ASCII portrait (centered after trimming blank rows) -->
-  <g class="anim-port">
-    <rect x="526" y="16" width="276" height="268" rx="12" ry="12" fill="#0A1640" />
-    <g transform="translate({{ portrait_x }}, {{ portrait_y }})">
-      {% for line in portrait_lines %}
-      <text x="0" y="{{ '%.1f' | format(7.0 + loop.index0 * 8.4) }}" class="portrait" xml:space="preserve">{{ line }}</text>
-      {% endfor %}
-    </g>
+  <rect x="526" y="16" width="276" height="268" rx="12" ry="12" fill="#0A1640" />
+  <g transform="translate({{ portrait_x }}, {{ portrait_y }})">
+    {% for line in portrait_lines %}
+    <text x="0" y="{{ '%.1f' | format(7.0 + loop.index0 * 8.4) }}" class="portrait" xml:space="preserve">{{ line }}</text>
+    {% endfor %}
   </g>
   {% endif %}
 </svg>
