@@ -3,7 +3,13 @@
   <img src="assets/proof-of-work.svg" alt="Proof of work — 12-month contribution heatmap" width="830" />
   <img src="assets/stats.svg" alt="Contribution statistics — last 12 months" width="830" />
   <br />
-  <a href="https://github.com/PavanCodeNexus"><img src="assets/tile-now-building.svg" alt="Now building: UPTIME" width="268" /></a><a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tile-build.svg" alt="Build: Public non-fork repos on GitHub" width="268" /></a><a href="https://www.linkedin.com/in/pavan-b-c-313b83385"><img src="assets/tile-hello.svg" alt="Say hello on LinkedIn" width="268" /></a>
+  <table width="100%">
+    <tr>
+      <td width="33.33%" align="center"><a href="https://github.com/PavanCodeNexus"><img src="assets/tile-now-building.svg" alt="Now building: UPTIME" width="100%" /></a></td>
+      <td width="33.33%" align="center"><a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tile-build.svg" alt="Build: Public non-fork repos on GitHub" width="100%" /></a></td>
+      <td width="33.33%" align="center"><a href="https://www.linkedin.com/in/pavan-b-c-313b83385"><img src="assets/tile-hello.svg" alt="Say hello on LinkedIn" width="100%" /></a></td>
+    </tr>
+  </table>
 </div>
 
 ### What I'm building
