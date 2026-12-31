@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 154" width="266" height="154" role="img" aria-label="{{ label }}: {{ title }}">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 150" width="266" height="150" role="img" aria-label="{{ label }}: {{ title }}">
   <title>{{ label }} — {{ title }}</title>
   <defs>
     <clipPath id="tile-clip">
-      <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" />
+      <rect x="0.5" y="0.5" width="265" height="149" rx="16" ry="16" />
     </clipPath>
     <linearGradient id="tile-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
@@ -10,7 +10,7 @@
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </linearGradient>
     <radialGradient id="tile-glow" cx="92%" cy="10%" r="65%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22" />
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
   </defs>
@@ -18,8 +18,8 @@
 {{ font_css | safe }}
     .tile-label {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      letter-spacing: 1.6px;
+      font-size: 13px;
+      letter-spacing: 1.4px;
       fill: {{ label_color }};
     }
     .tile-title {
@@ -29,7 +29,7 @@
     }
     .tile-sub {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
+      font-size: 13.5px;
       fill: {{ sub_color }};
     }
     @keyframes sheenSweep {
@@ -44,19 +44,18 @@
   </style>
 
   <g clip-path="url(#tile-clip)">
-    <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" fill="{{ bg_color }}" />
-    <rect x="0" y="0" width="266" height="154" fill="url(#tile-glow)" />
-    <rect x="0" y="0" width="90" height="154" fill="url(#tile-sheen)" class="sheen" />
+    <rect x="0.5" y="0.5" width="265" height="149" rx="16" ry="16" fill="{{ bg_color }}" />
+    <rect x="0" y="0" width="266" height="150" fill="url(#tile-glow)" />
+    <rect x="0" y="0" width="90" height="150" fill="url(#tile-sheen)" class="sheen" />
   </g>
-  <rect x="1.5" y="1.5" width="263" height="151" rx="15" ry="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
-  <rect x="0.5" y="0.5" width="265" height="153" rx="16" ry="16" fill="none" stroke="{{ border_color }}" stroke-width="1" />
+  <rect x="1.5" y="1.5" width="263" height="147" rx="15" ry="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
 
-  <rect x="22" y="22" width="7" height="7" rx="1.5" fill="{{ bullet_color }}" />
-  <text x="36" y="29" class="tile-label">{{ label }}</text>
+  <rect x="16" y="18" width="8" height="8" rx="1.5" fill="{{ bullet_color }}" />
+  <text x="31" y="27" class="tile-label">{{ label }}</text>
 
-  <text x="22" y="{{ title_y }}" class="tile-title">{{ title }}</text>
+  <text x="16" y="{{ title_y }}" class="tile-title">{{ title }}</text>
 
   {% for line in subtitle_lines %}
-  <text x="22" y="{{ 112 + loop.index0 * 16 }}" class="tile-sub">{{ line }}</text>
+  <text x="16" y="{{ 112 + loop.index0 * 19 }}" class="tile-sub">{{ line }}</text>
   {% endfor %}
 </svg>

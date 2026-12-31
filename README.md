@@ -21,9 +21,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PavanCodeNexus">GitHub</a>
+  <a href="https://github.com/PavanCodeNexus?tab=repositories">Repositories</a>
   &nbsp;&middot;&nbsp;
   <a href="https://pavancodenexus.github.io/portfolio">Portfolio</a>
   &nbsp;&middot;&nbsp;
   <a href="https://www.linkedin.com/in/pavan-b-c-313b83385">LinkedIn</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://substack.com/@pavanbc">Substack</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://x.com/Pavanbc21">X</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.instagram.com/pavan_bc_.2030">Instagram</a>
 </p>
