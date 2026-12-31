@@ -63,6 +63,11 @@
       0%, 100% { opacity: 1; }
       50%      { opacity: 0.35; }
     }
+    @keyframes cardRise {
+      from { opacity: 0.25; transform: translateY(14px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    .rise-proj { animation: cardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) {{ rise_delay | default('0.65') }}s both; }
     .sheen { animation: sheenSweep 6s ease-in-out {{ anim_delay }}s infinite; }
     .ring-pulse {
       transform-box: fill-box;
@@ -77,10 +82,11 @@
     .accent-dot { animation: pulseDot 2.8s ease-in-out {{ anim_delay }}s infinite; }
     .arrow-move { animation: arrowNudge 2.8s ease-in-out {{ anim_delay }}s infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .sheen, .ring-pulse, .ring-orbit, .accent-dot, .arrow-move { animation: none; }
+      .rise-proj, .sheen, .ring-pulse, .ring-orbit, .accent-dot, .arrow-move { animation: none; opacity: 1; transform: none; }
     }
   </style>
 
+  <g class="rise-proj">
   <!-- Frosted glassmorphism card with subtle corner circle/ring effects -->
   <g clip-path="url(#proj-clip)">
     <rect x="0.5" y="0.5" width="404" height="161" rx="16" ry="16" fill="url(#proj-glass)" />
@@ -101,4 +107,5 @@
   {% for line in desc_lines %}
   <text x="24" y="{{ 114 + loop.index0 * 21 }}" class="proj-desc">{{ line }}</text>
   {% endfor %}
+  </g>
 </svg>

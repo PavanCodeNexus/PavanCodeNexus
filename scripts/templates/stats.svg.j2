@@ -78,13 +78,19 @@
       0%, 100% { opacity: 1; }
       50%      { opacity: 0.65; }
     }
+    @keyframes cardRise {
+      from { opacity: 0.25; transform: translateY(12px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    .rise-stats { animation: cardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
     .sheen { animation: sheenSweep 7s ease-in-out 2.6s infinite; }
     .bar-wave { animation: barWave 3.2s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .sheen, .bar-wave { animation: none; }
+      .rise-stats, .sheen, .bar-wave { opacity: 1; animation: none; transform: none; }
     }
   </style>
 
+  <g class="rise-stats">
   <g clip-path="url(#stats-clip)">
     <rect x="0.5" y="0.5" width="829" height="271" rx="16" ry="16" fill="url(#stats-glass)" />
     <rect x="0" y="0" width="830" height="272" fill="url(#stats-orb)" />
@@ -132,4 +138,5 @@
   <text x="{{ bar.cx }}" y="{{ bar.y - 6 }}" text-anchor="middle" class="bar-val">{{ bar.count }}</text>
   <text x="{{ bar.cx }}" y="242" text-anchor="middle" class="{{ 'bar-label-current' if bar.is_current else 'bar-label' }}">{{ bar.label }}</text>
   {% endfor %}
+  </g>
 </svg>

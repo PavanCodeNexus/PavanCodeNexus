@@ -78,14 +78,20 @@
       from { opacity: 0; }
       to   { opacity: 1; }
     }
+    @keyframes cardRise {
+      from { opacity: 0.25; transform: translateY(10px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    .rise-hero { animation: cardRise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s both; }
     .cursor-blink { animation: blinkCursor 1.05s steps(1, end) infinite; }
     .sheen { animation: sheenSweep 6.5s ease-in-out 0.2s infinite; }
     .portrait-slow { opacity: 0; animation: portraitReveal 1.8s ease-out 0.15s forwards; }
     @media (prefers-reduced-motion: reduce) {
-      .cursor-blink, .sheen, .portrait-slow { opacity: 1; animation: none; }
+      .rise-hero, .cursor-blink, .sheen, .portrait-slow { opacity: 1; animation: none; transform: none; }
     }
   </style>
 
+  <g class="rise-hero">
   <!-- Frosted glassmorphism card -->
   <g clip-path="url(#hero-clip)">
     <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" fill="url(#glass-bg)" />
@@ -129,4 +135,5 @@
     />
   </g>
   {% endif %}
+  </g>
 </svg>

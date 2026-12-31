@@ -103,12 +103,20 @@
     }
     .halo-b { animation-delay: 1.4s; }
     .live-dot { animation: dotPulse 2s ease-in-out infinite; }
+    @keyframes cardRise {
+      from { opacity: 0.25; transform: translateY(12px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    .rise-t1 { animation: cardRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both; }
+    .rise-t2 { animation: cardRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both; }
+    .rise-t3 { animation: cardRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both; }
     @media (prefers-reduced-motion: reduce) {
-      .s1, .s2, .s3, .ping-a, .ping-b, .orbit, .halo-a, .halo-b, .live-dot { animation: none; }
+      .rise-t1, .rise-t2, .rise-t3, .s1, .s2, .s3, .ping-a, .ping-b, .orbit, .halo-a, .halo-b, .live-dot { animation: none; opacity: 1; transform: none; }
     }
   </style>
 
   <!-- Tile 1: Now Building / UPTIME (Blue — concentric radar ping circles) -->
+  <g class="rise-t1">
   <g clip-path="url(#tr-clip-1)">
     <rect x="0" y="0" width="268" height="176" rx="18" ry="18" fill="#0B3DFF" />
     <rect x="0" y="0" width="268" height="176" fill="url(#tr-glow-1)" />
@@ -124,8 +132,10 @@
   {% for line in now_sub %}
   <text x="20" y="{{ 132 + loop.index0 * 19 }}" class="sub-light">{{ line }}</text>
   {% endfor %}
+  </g>
 
   <!-- Tile 2: Build / Repo Count (Navy — rotating orbital dashed circle) -->
+  <g class="rise-t2">
   <g clip-path="url(#tr-clip-2)">
     <rect x="281" y="0" width="268" height="176" rx="18" ry="18" fill="#0A1640" />
     <rect x="281" y="0" width="268" height="176" fill="url(#tr-glow-2)" />
@@ -143,8 +153,10 @@
   {% for line in build_sub %}
   <text x="301" y="{{ 132 + loop.index0 * 19 }}" class="sub-light">{{ line }}</text>
   {% endfor %}
+  </g>
 
   <!-- Tile 3: Say Hello (Periwinkle — breathing overlapping halo circles) -->
+  <g class="rise-t3">
   <g clip-path="url(#tr-clip-3)">
     <rect x="562" y="0" width="268" height="176" rx="18" ry="18" fill="#8FA3FF" />
     <rect x="562" y="0" width="268" height="176" fill="url(#tr-glow-3)" />
@@ -159,4 +171,5 @@
   {% for line in hello_sub %}
   <text x="582" y="{{ 132 + loop.index0 * 19 }}" class="sub-navy">{{ line }}</text>
   {% endfor %}
+  </g>
 </svg>

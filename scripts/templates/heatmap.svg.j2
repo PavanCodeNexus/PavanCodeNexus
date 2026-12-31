@@ -57,13 +57,19 @@
       0%, 100% { opacity: 1; }
       50%      { opacity: 0.4; }
     }
+    @keyframes cardRise {
+      from { opacity: 0.25; transform: translateY(12px); }
+      to   { opacity: 1;    transform: translateY(0); }
+    }
+    .rise-heat { animation: cardRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
     .sheen { animation: sheenSweep 7s ease-in-out 1.4s infinite; }
     .dot-pulse { animation: dotPulse 2.4s ease-in-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      .sheen, .dot-pulse { animation: none; }
+      .rise-heat, .sheen, .dot-pulse { opacity: 1; animation: none; transform: none; }
     }
   </style>
 
+  <g class="rise-heat">
   <g clip-path="url(#heat-clip)">
     <rect x="0.5" y="0.5" width="829" height="245" rx="16" ry="16" fill="url(#heat-glass)" />
     <rect x="0" y="0" width="830" height="246" fill="url(#heat-orb)" />
@@ -100,4 +106,5 @@
   <rect x="{{ 696 + loop.index0 * 14 }}" y="214.5" width="11" height="11" rx="2.5" ry="2.5" fill="{{ swatch }}" />
   {% endfor %}
   <text x="772" y="224" class="meta">More</text>
+  </g>
 </svg>
