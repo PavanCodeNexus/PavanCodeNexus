@@ -8,7 +8,7 @@ on:
     paths:
       - "scripts/**"
       - "data/content.json"
-      - "data/portrait.txt"
+      - "data/portrait_b64.txt"
       - "fonts/**"
 
 permissions:

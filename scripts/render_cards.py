@@ -60,12 +60,12 @@ def load_stats(use_sample: bool = False) -> dict:
     return json.loads(stats_path.read_text(encoding="utf-8"))
 
 
-def load_portrait_lines() -> list[str]:
-    path = DATA_DIR / "portrait.txt"
+def load_portrait_b64() -> str:
+    path = DATA_DIR / "portrait_b64.txt"
     if not path.exists():
         print(f"Warning: {path} not found. Rendering hero.svg without portrait.")
-        return []
-    return path.read_text(encoding="utf-8").splitlines()
+        return ""
+    return path.read_text(encoding="ascii").strip()
 
 
 def make_env() -> Environment:
@@ -105,33 +105,10 @@ def level_for_count(count: int, quartiles: list[int]) -> int:
 
 def render_hero(env: Environment, content: dict, font_css: str) -> None:
     profile = content["profile"]
-    portrait_lines = load_portrait_lines()
-
-    # Trim leading/trailing blank or single-speck lines so portrait sits dead-center
-    while portrait_lines and len(portrait_lines[0].strip()) < 3:
-        portrait_lines.pop(0)
-    while portrait_lines and len(portrait_lines[-1].strip()) < 3:
-        portrait_lines.pop()
-
-    # Compute tight horizontal bounding box so face is centered left-to-right too
-    portrait_x = 538.0
-    portrait_y = 24.0
-    if portrait_lines:
-        min_leading = min(len(ln) - len(ln.lstrip(" ")) for ln in portrait_lines if ln.strip())
-        portrait_lines = [ln[min_leading:] for ln in portrait_lines]
-        max_cols = max((len(ln) for ln in portrait_lines), default=0)
-        char_w = 5.5 * 0.6  # JetBrains Mono advance width at 5.5px
-        line_h = 6.6        # 1.2 * 5.5px
-        block_w = max_cols * char_w
-        block_h = len(portrait_lines) * line_h
-        portrait_x = round(526.0 + (276.0 - block_w) / 2.0, 1)
-        portrait_y = round(16.0 + (268.0 - block_h) / 2.0, 1)
-
+    portrait_b64 = load_portrait_b64()
     svg = env.get_template("hero.svg.j2").render(
         profile=profile,
-        portrait_lines=portrait_lines,
-        portrait_x=portrait_x,
-        portrait_y=portrait_y,
+        portrait_b64=portrait_b64,
         font_css=font_css,
     )
     write_svg("hero.svg", svg)

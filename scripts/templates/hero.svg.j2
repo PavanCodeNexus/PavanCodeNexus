@@ -4,10 +4,18 @@
     <clipPath id="hero-clip">
       <rect x="0.5" y="0.5" width="829" height="299" rx="16" ry="16" />
     </clipPath>
+    <clipPath id="photo-clip">
+      <rect x="546" y="34" width="232" height="232" rx="22" ry="22" />
+    </clipPath>
     <linearGradient id="glass-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
       <stop offset="55%" stop-color="#F8F6F0" stop-opacity="0.92" />
       <stop offset="100%" stop-color="#EEF0FA" stop-opacity="0.94" />
+    </linearGradient>
+    <linearGradient id="photo-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B3DFF" />
+      <stop offset="50%" stop-color="#8FA3FF" />
+      <stop offset="100%" stop-color="#0A1640" />
     </linearGradient>
     <radialGradient id="orb-blue" cx="18%" cy="15%" r="52%">
       <stop offset="0%" stop-color="#0B3DFF" stop-opacity="0.14" />
@@ -57,12 +65,6 @@
       font-weight: 400;
       fill: #0B3DFF;
     }
-    .portrait {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 5.5px;
-      font-weight: 400;
-      fill: #1C2233;
-    }
     @keyframes blinkCursor {
       0%, 49%   { opacity: 1; }
       50%, 100% { opacity: 0; }
@@ -78,7 +80,7 @@
     }
     .cursor-blink { animation: blinkCursor 1.05s steps(1, end) infinite; }
     .sheen { animation: sheenSweep 6.5s ease-in-out 0.2s infinite; }
-    .portrait-slow { opacity: 0; animation: portraitReveal 2.2s ease-out 0.2s forwards; }
+    .portrait-slow { opacity: 0; animation: portraitReveal 1.8s ease-out 0.15s forwards; }
     @media (prefers-reduced-motion: reduce) {
       .cursor-blink, .sheen, .portrait-slow { opacity: 1; animation: none; }
     }
@@ -111,12 +113,20 @@
   <text x="48" y="248" class="profile-link">github.com/{{ profile.username | e }}</text>
   <rect x="232" y="236" width="6.5" height="14" rx="1" fill="#0B3DFF" class="cursor-blink" />
 
-  {% if portrait_lines %}
-  <!-- ASCII portrait directly on frosted cream background (slow fade-in) -->
-  <g class="portrait-slow" transform="translate({{ portrait_x }}, {{ portrait_y }})">
-    {% for line in portrait_lines %}
-    <text x="0" y="{{ '%.1f' | format(5.5 + loop.index0 * 6.6) }}" class="portrait" xml:space="preserve">{{ line }}</text>
-    {% endfor %}
+  {% if portrait_b64 %}
+  <!-- Crisp portrait photo framed in subtle blue-periwinkle ring (slow fade-in) -->
+  <g class="portrait-slow">
+    <rect x="542" y="30" width="240" height="240" rx="25" ry="25" fill="none" stroke="url(#photo-ring)" stroke-width="2.5" />
+    <rect x="546" y="34" width="232" height="232" rx="22" ry="22" fill="#FAF8F3" />
+    <image
+      href="data:image/jpeg;base64,{{ portrait_b64 }}"
+      x="546"
+      y="34"
+      width="232"
+      height="232"
+      preserveAspectRatio="xMidYMid slice"
+      clip-path="url(#photo-clip)"
+    />
   </g>
   {% endif %}
 </svg>
