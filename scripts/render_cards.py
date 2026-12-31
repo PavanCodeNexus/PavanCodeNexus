@@ -107,10 +107,10 @@ def render_hero(env: Environment, content: dict, font_css: str) -> None:
     profile = content["profile"]
     portrait_lines = load_portrait_lines()
 
-    # Trim leading and trailing blank lines so portrait sits dead-center in navy box
-    while portrait_lines and not portrait_lines[0].strip():
+    # Trim leading/trailing blank or single-speck lines so portrait sits dead-center
+    while portrait_lines and len(portrait_lines[0].strip()) < 3:
         portrait_lines.pop(0)
-    while portrait_lines and not portrait_lines[-1].strip():
+    while portrait_lines and len(portrait_lines[-1].strip()) < 3:
         portrait_lines.pop()
 
     # Compute tight horizontal bounding box so face is centered left-to-right too
@@ -120,9 +120,10 @@ def render_hero(env: Environment, content: dict, font_css: str) -> None:
         min_leading = min(len(ln) - len(ln.lstrip(" ")) for ln in portrait_lines if ln.strip())
         portrait_lines = [ln[min_leading:] for ln in portrait_lines]
         max_cols = max((len(ln) for ln in portrait_lines), default=0)
-        char_w = 7.0 * 0.6  # JetBrains Mono advance width
+        char_w = 6.0 * 0.6  # JetBrains Mono advance width at 6px
+        line_h = 7.2        # 1.2 * 6px
         block_w = max_cols * char_w
-        block_h = len(portrait_lines) * 8.4
+        block_h = len(portrait_lines) * line_h
         portrait_x = round(526.0 + (276.0 - block_w) / 2.0, 1)
         portrait_y = round(16.0 + (268.0 - block_h) / 2.0, 1)
 

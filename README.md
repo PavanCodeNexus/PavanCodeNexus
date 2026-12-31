@@ -3,15 +3,15 @@
   <img src="assets/proof-of-work.svg" alt="Proof of work — 12-month contribution heatmap" width="830" />
   <img src="assets/stats.svg" alt="Contribution statistics — last 12 months" width="830" />
   <br />
-  <a href="https://github.com/PavanCodeNexus"><img src="assets/tile-now-building.svg" alt="Now building: UPTIME" width="268" /></a>&nbsp;<a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tile-build.svg" alt="Build: Public non-fork repos on GitHub" width="268" /></a>&nbsp;<a href="https://www.linkedin.com/in/pavan-b-c-313b83385"><img src="assets/tile-hello.svg" alt="Say hello on LinkedIn" width="268" /></a>
+  <a href="https://github.com/PavanCodeNexus"><img src="assets/tile-now-building.svg" alt="Now building: UPTIME" width="268" /></a><a href="https://github.com/PavanCodeNexus?tab=repositories"><img src="assets/tile-build.svg" alt="Build: Public non-fork repos on GitHub" width="268" /></a><a href="https://www.linkedin.com/in/pavan-b-c-313b83385"><img src="assets/tile-hello.svg" alt="Say hello on LinkedIn" width="268" /></a>
 </div>
 
 ### What I'm building
 
 <p align="center">
-  <a href="https://github.com/PavanCodeNexus/campaign-budget-agent"><img src="assets/project-card-1.svg" alt="campaign-budget-agent" width="408" /></a>&nbsp;<a href="https://github.com/PavanCodeNexus/SkillSift"><img src="assets/project-card-2.svg" alt="SkillSift" width="408" /></a><br />
-  <a href="https://github.com/PavanCodeNexus/stock-ai-agent"><img src="assets/project-card-3.svg" alt="Stock AI Agent" width="408" /></a>&nbsp;<a href="https://github.com/PavanCodeNexus/VarshaTwin"><img src="assets/project-card-4.svg" alt="Varsha Twin" width="408" /></a><br />
-  <a href="https://github.com/PavanCodeNexus/AskAnything"><img src="assets/project-card-5.svg" alt="AskAnything" width="408" /></a>&nbsp;<a href="https://github.com/PavanCodeNexus/niyam"><img src="assets/project-card-6.svg" alt="Niyam" width="408" /></a>
+  <a href="https://github.com/PavanCodeNexus/campaign-budget-agent"><img src="assets/project-card-1.svg" alt="campaign-budget-agent" width="408" /></a><a href="https://github.com/PavanCodeNexus/SkillSift"><img src="assets/project-card-2.svg" alt="SkillSift" width="408" /></a><br />
+  <a href="https://github.com/PavanCodeNexus/stock-ai-agent"><img src="assets/project-card-3.svg" alt="Stock AI Agent" width="408" /></a><a href="https://github.com/PavanCodeNexus/VarshaTwin"><img src="assets/project-card-4.svg" alt="Varsha Twin" width="408" /></a><br />
+  <a href="https://github.com/PavanCodeNexus/AskAnything"><img src="assets/project-card-5.svg" alt="AskAnything" width="408" /></a><a href="https://github.com/PavanCodeNexus/niyam"><img src="assets/project-card-6.svg" alt="Niyam" width="408" /></a>
 </p>
 
 <p align="center">

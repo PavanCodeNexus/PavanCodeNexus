@@ -1,22 +1,22 @@
 """Turn assets/source/photo.{jpg,jpeg,png,webp} into ASCII text at data/portrait.txt.
 
 Supports both:
-- dark background photos (default light-on-dark ramp for navy frame in hero.svg)
+- dark background photos (light-on-dark ramp for navy frame in hero.svg)
 - light background photos (dark-on-cream ramp)
 """
 import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "assets" / "source"
 OUT = ROOT / "data" / "portrait.txt"
 
-COLS = 60
-ROWS = 30
-FONT_SIZE = 7.0
+COLS = 72
+ROWS = 36
+FONT_SIZE = 6.0
 CHAR_WIDTH_RATIO = 0.6   # JetBrains Mono advance width / font-size
 LINE_HEIGHT_RATIO = 1.2  # line-height / font-size
 
@@ -80,16 +80,18 @@ def main() -> int:
     gray = crop_to_aspect(gray, TARGET_ASPECT, center_y=0.4)
     dark_bg = is_dark_background(gray)
 
-    # Gentle autocontrast preserving natural facial shadows
+    # Mild sharpening before downsampling makes eyes/brows/nose noticeably crisper
+    gray = gray.filter(ImageFilter.UnsharpMask(radius=2.0, percent=135, threshold=3))
     gray = ImageOps.autocontrast(gray, cutoff=1)
     gray = gray.resize((COLS, ROWS), Image.LANCZOS)
 
     arr = np.asarray(gray, dtype=np.float32) / 255.0
     if dark_bg:
-        # Lift black floor slightly so dark studio wall drops cleanly to empty spaces
-        black_floor = 0.23
+        # Lift black floor cleanly so dark studio wall drops to empty space
+        # while midtones and facial highlights retain crisp contrast
+        black_floor = 0.24
         arr = np.clip((arr - black_floor) / (1.0 - black_floor), 0.0, 1.0)
-        arr = np.power(arr, 1.05)
+        arr = np.power(arr, 0.92)
         ramp = RAMP_LIGHT_ON_DARK
     else:
         arr = np.power(arr, 0.95)

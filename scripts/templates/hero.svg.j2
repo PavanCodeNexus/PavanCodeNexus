@@ -59,9 +59,9 @@
     }
     .portrait {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 7px;
+      font-size: 6px;
       font-weight: 400;
-      fill: #DCE4FF;
+      fill: #E8EEFF;
     }
     @keyframes blinkCursor {
       0%, 49%   { opacity: 1; }
@@ -72,10 +72,15 @@
       38%  { transform: translateX(1080px) skewX(-22deg); }
       100% { transform: translateX(1080px) skewX(-22deg); }
     }
+    @keyframes portraitReveal {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
     .cursor-blink { animation: blinkCursor 1.05s steps(1, end) infinite; }
     .sheen { animation: sheenSweep 6.5s ease-in-out 0.2s infinite; }
+    .portrait-slow { opacity: 0; animation: portraitReveal 2.2s ease-out 0.2s forwards; }
     @media (prefers-reduced-motion: reduce) {
-      .cursor-blink, .sheen { animation: none; }
+      .cursor-blink, .sheen, .portrait-slow { opacity: 1; animation: none; }
     }
   </style>
 
@@ -107,11 +112,11 @@
   <rect x="232" y="236" width="6.5" height="14" rx="1" fill="#0B3DFF" class="cursor-blink" />
 
   {% if portrait_lines %}
-  <!-- Navy frame for ASCII portrait (centered after trimming blank rows) -->
+  <!-- Navy frame for ASCII portrait (higher-res 72x36, slow fade-in) -->
   <rect x="526" y="16" width="276" height="268" rx="12" ry="12" fill="#0A1640" />
-  <g transform="translate({{ portrait_x }}, {{ portrait_y }})">
+  <g class="portrait-slow" transform="translate({{ portrait_x }}, {{ portrait_y }})">
     {% for line in portrait_lines %}
-    <text x="0" y="{{ '%.1f' | format(7.0 + loop.index0 * 8.4) }}" class="portrait" xml:space="preserve">{{ line }}</text>
+    <text x="0" y="{{ '%.1f' | format(6.0 + loop.index0 * 7.2) }}" class="portrait" xml:space="preserve">{{ line }}</text>
     {% endfor %}
   </g>
   {% endif %}
