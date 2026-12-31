@@ -32,13 +32,13 @@
   "projects": [
     {
       "name": "campaign-budget-agent",
-      "description": "AI agent optimizing client ad budgets across placements using A/B evidence and creative analysis.",
+      "description": "AI agent allocating ad budgets across placements using A/B evidence and creative data.",
       "accent_color": "#0B3DFF",
       "repo_url": "https://github.com/PavanCodeNexus/campaign-budget-agent"
     },
     {
       "name": "SkillSift",
-      "description": "AI course finder that ranks the best YouTube videos with a Groq LLM and builds notes for placement prep.",
+      "description": "AI course finder ranking top YouTube videos with Groq LLM and building study notes.",
       "accent_color": "#0A1640",
       "repo_url": "https://github.com/PavanCodeNexus/SkillSift"
     },
@@ -50,7 +50,7 @@
     },
     {
       "name": "Varsha Twin",
-      "description": "Physics-guided neural climate digital twin of India with 10-day monsoon forecasts and what-if simulation.",
+      "description": "Neural climate digital twin of India for 10-day monsoon forecasts and simulations.",
       "accent_color": "#0B3DFF",
       "repo_url": "https://github.com/PavanCodeNexus/VarshaTwin"
     },
@@ -62,7 +62,7 @@
     },
     {
       "name": "Niyam",
-      "description": "Agentic AI that tracks new government rules, explains them simply and alerts users to state and central changes.",
+      "description": "Agentic AI tracking government rules, explaining them simply, and alerting users.",
       "accent_color": "#8FA3FF",
       "repo_url": "https://github.com/PavanCodeNexus/niyam"
     }
