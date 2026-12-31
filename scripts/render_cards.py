@@ -120,8 +120,8 @@ def render_hero(env: Environment, content: dict, font_css: str) -> None:
         min_leading = min(len(ln) - len(ln.lstrip(" ")) for ln in portrait_lines if ln.strip())
         portrait_lines = [ln[min_leading:] for ln in portrait_lines]
         max_cols = max((len(ln) for ln in portrait_lines), default=0)
-        char_w = 6.0 * 0.6  # JetBrains Mono advance width at 6px
-        line_h = 7.2        # 1.2 * 6px
+        char_w = 5.5 * 0.6  # JetBrains Mono advance width at 5.5px
+        line_h = 6.6        # 1.2 * 5.5px
         block_w = max_cols * char_w
         block_h = len(portrait_lines) * line_h
         portrait_x = round(526.0 + (276.0 - block_w) / 2.0, 1)

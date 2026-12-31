@@ -59,9 +59,9 @@
     }
     .portrait {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 6px;
+      font-size: 5.5px;
       font-weight: 400;
-      fill: #2A3042;
+      fill: #1C2233;
     }
     @keyframes blinkCursor {
       0%, 49%   { opacity: 1; }
@@ -115,7 +115,7 @@
   <!-- ASCII portrait directly on frosted cream background (slow fade-in) -->
   <g class="portrait-slow" transform="translate({{ portrait_x }}, {{ portrait_y }})">
     {% for line in portrait_lines %}
-    <text x="0" y="{{ '%.1f' | format(6.0 + loop.index0 * 7.2) }}" class="portrait" xml:space="preserve">{{ line }}</text>
+    <text x="0" y="{{ '%.1f' | format(5.5 + loop.index0 * 6.6) }}" class="portrait" xml:space="preserve">{{ line }}</text>
     {% endfor %}
   </g>
   {% endif %}
