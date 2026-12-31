@@ -106,9 +106,31 @@ def level_for_count(count: int, quartiles: list[int]) -> int:
 def render_hero(env: Environment, content: dict, font_css: str) -> None:
     profile = content["profile"]
     portrait_lines = load_portrait_lines()
+
+    # Trim leading and trailing blank lines so portrait sits dead-center in navy box
+    while portrait_lines and not portrait_lines[0].strip():
+        portrait_lines.pop(0)
+    while portrait_lines and not portrait_lines[-1].strip():
+        portrait_lines.pop()
+
+    # Compute tight horizontal bounding box so face is centered left-to-right too
+    portrait_x = 538.0
+    portrait_y = 24.0
+    if portrait_lines:
+        min_leading = min(len(ln) - len(ln.lstrip(" ")) for ln in portrait_lines if ln.strip())
+        portrait_lines = [ln[min_leading:] for ln in portrait_lines]
+        max_cols = max((len(ln) for ln in portrait_lines), default=0)
+        char_w = 7.0 * 0.6  # JetBrains Mono advance width
+        block_w = max_cols * char_w
+        block_h = len(portrait_lines) * 8.4
+        portrait_x = round(526.0 + (276.0 - block_w) / 2.0, 1)
+        portrait_y = round(16.0 + (268.0 - block_h) / 2.0, 1)
+
     svg = env.get_template("hero.svg.j2").render(
         profile=profile,
         portrait_lines=portrait_lines,
+        portrait_x=portrait_x,
+        portrait_y=portrait_y,
         font_css=font_css,
     )
     write_svg("hero.svg", svg)

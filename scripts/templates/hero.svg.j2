@@ -62,11 +62,11 @@
   <text x="48" y="248" class="profile-link">github.com/{{ profile.username | e }}</text>
 
   {% if portrait_lines %}
-  <!-- Navy frame for ASCII portrait (matches dark-background photo cleanly) -->
+  <!-- Navy frame for ASCII portrait (centered after trimming blank rows) -->
   <rect x="526" y="16" width="276" height="268" rx="12" ry="12" fill="#0A1640" />
-  <g transform="translate(538, 24)">
+  <g transform="translate({{ portrait_x }}, {{ portrait_y }})">
     {% for line in portrait_lines %}
-    <text x="0" y="{{ '%.1f' | format(7.0 + loop.index0 * 8.4) }}" class="portrait" xml:space="preserve">{{ line | e }}</text>
+    <text x="0" y="{{ '%.1f' | format(7.0 + loop.index0 * 8.4) }}" class="portrait" xml:space="preserve">{{ line }}</text>
     {% endfor %}
   </g>
   {% endif %}

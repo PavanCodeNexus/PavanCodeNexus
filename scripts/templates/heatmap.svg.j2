@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 226" width="830" height="226" role="img" aria-label="Proof of work contribution heatmap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 246" width="830" height="246" role="img" aria-label="Proof of work contribution heatmap">
   <title>Proof of work — 12-month contribution heatmap</title>
   <style>
 {{ font_css | safe }}
@@ -31,7 +31,7 @@
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="829" height="225" rx="16" ry="16" fill="#FAF8F3" stroke="#DFDBD0" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="829" height="245" rx="16" ry="16" fill="#FAF8F3" stroke="#DFDBD0" stroke-width="1" />
 
   <!-- Header -->
   <rect x="36" y="28" width="7" height="7" rx="1.5" fill="#0B3DFF" />
@@ -55,10 +55,10 @@
   {% endfor %}
 
   <!-- Legend -->
-  <text x="36" y="206" class="meta">Quartile scale across active days</text>
-  <text x="688" y="206" text-anchor="end" class="meta">Less</text>
+  <text x="36" y="224" class="meta">Quartile scale across active days</text>
+  <text x="688" y="224" text-anchor="end" class="meta">Less</text>
   {% for swatch in legend_colors %}
-  <rect x="{{ 696 + loop.index0 * 14 }}" y="196.5" width="11" height="11" rx="2.5" ry="2.5" fill="{{ swatch }}" />
+  <rect x="{{ 696 + loop.index0 * 14 }}" y="214.5" width="11" height="11" rx="2.5" ry="2.5" fill="{{ swatch }}" />
   {% endfor %}
-  <text x="772" y="206" class="meta">More</text>
+  <text x="772" y="224" class="meta">More</text>
 </svg>
