@@ -32,7 +32,7 @@
   "projects": [
     {
       "name": "campaign-budget-agent",
-      "description": "AI agent that allocates remaining client ad budgets across eligible placements using A/B evidence and creative analysis.",
+      "description": "AI agent optimizing client ad budgets across placements using A/B evidence and creative analysis.",
       "accent_color": "#0B3DFF",
       "repo_url": "https://github.com/PavanCodeNexus/campaign-budget-agent"
     },

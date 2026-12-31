@@ -268,6 +268,19 @@ def render_tiles(env: Environment, content: dict, stats: dict, font_css: str) ->
         svg = tmpl.render(font_css=font_css, **tile)
         write_svg(tile["filename"], svg)
 
+    # Also render edge-to-edge 830px combined tiles row (zero table borders on mobile)
+    row_svg = env.get_template("tiles-row.svg.j2").render(
+        font_css=font_css,
+        now=now,
+        build=build,
+        hello=hello,
+        repo_count=repo_count,
+        now_sub=textwrap.wrap(now.get("subtitle", ""), width=26)[:2],
+        build_sub=textwrap.wrap(build.get("subtitle", "Public non-fork repos."), width=26)[:2],
+        hello_sub=textwrap.wrap(hello.get("subtitle", ""), width=26)[:2],
+    )
+    write_svg("tiles-row.svg", row_svg)
+
 
 def render_projects(env: Environment, content: dict, font_css: str) -> None:
     tmpl = env.get_template("project.svg.j2")

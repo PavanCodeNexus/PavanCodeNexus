@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 176" width="830" height="176" role="img" aria-label="Highlights: Now building {{ now.title }}, {{ repo_count }} public repositories, Say hello">
+  <title>Highlights — Now building {{ now.title }}, {{ repo_count }} repos, {{ hello.title }}</title>
+  <defs>
+    <clipPath id="tr-clip-1"><rect x="0" y="0" width="268" height="176" rx="18" ry="18" /></clipPath>
+    <clipPath id="tr-clip-2"><rect x="281" y="0" width="268" height="176" rx="18" ry="18" /></clipPath>
+    <clipPath id="tr-clip-3"><rect x="562" y="0" width="268" height="176" rx="18" ry="18" /></clipPath>
+    <linearGradient id="tr-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="tr-glow-1" cx="92%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tr-glow-2" cx="92%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#8FA3FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#8FA3FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="tr-glow-3" cx="92%" cy="10%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <style>
+{{ font_css | safe }}
+    .lbl-light {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      fill: #DCE4FF;
+    }
+    .lbl-dark {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      fill: #1E2D6B;
+    }
+    .title-white {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 62px;
+      fill: #FFFFFF;
+    }
+    .title-num {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 76px;
+      fill: #FFFFFF;
+    }
+    .title-navy {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-size: 58px;
+      fill: #0A1640;
+    }
+    .sub-light {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      fill: #E6ECFF;
+    }
+    .sub-navy {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      fill: #1A2552;
+    }
+    @keyframes sheenSweep {
+      0%   { transform: translateX(-220px) skewX(-22deg); }
+      30%  { transform: translateX(460px) skewX(-22deg); }
+      100% { transform: translateX(460px) skewX(-22deg); }
+    }
+    .s1 { animation: sheenSweep 6.5s ease-in-out 0.4s infinite; }
+    .s2 { animation: sheenSweep 6.5s ease-in-out 1.4s infinite; }
+    .s3 { animation: sheenSweep 6.5s ease-in-out 2.4s infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .s1, .s2, .s3 { animation: none; }
+    }
+  </style>
+
+  <!-- Tile 1: Now Building (Blue) -->
+  <g clip-path="url(#tr-clip-1)">
+    <rect x="0" y="0" width="268" height="176" rx="18" ry="18" fill="#0B3DFF" />
+    <rect x="0" y="0" width="268" height="176" fill="url(#tr-glow-1)" />
+    <rect x="-120" y="0" width="100" height="176" fill="url(#tr-sheen)" class="s1" />
+  </g>
+  <rect x="1" y="1" width="266" height="174" rx="17" ry="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1" />
+  <rect x="20" y="22" width="8" height="8" rx="1.5" fill="#FFFFFF" />
+  <text x="36" y="31" class="lbl-light">{{ now.label }}</text>
+  <text x="20" y="100" class="title-white">{{ now.title }}</text>
+  {% for line in now_sub %}
+  <text x="20" y="{{ 132 + loop.index0 * 19 }}" class="sub-light">{{ line }}</text>
+  {% endfor %}
+
+  <!-- Tile 2: Build / Repo Count (Navy) -->
+  <g clip-path="url(#tr-clip-2)">
+    <rect x="281" y="0" width="268" height="176" rx="18" ry="18" fill="#0A1640" />
+    <rect x="281" y="0" width="268" height="176" fill="url(#tr-glow-2)" />
+    <rect x="161" y="0" width="100" height="176" fill="url(#tr-sheen)" class="s2" />
+  </g>
+  <rect x="282" y="1" width="266" height="174" rx="17" ry="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1" />
+  <rect x="301" y="22" width="8" height="8" rx="1.5" fill="#8FA3FF" />
+  <text x="317" y="31" class="lbl-light">{{ build.label }}</text>
+  <text x="301" y="104" class="title-num">{{ repo_count }}</text>
+  {% for line in build_sub %}
+  <text x="301" y="{{ 132 + loop.index0 * 19 }}" class="sub-light">{{ line }}</text>
+  {% endfor %}
+
+  <!-- Tile 3: Say Hello (Periwinkle) -->
+  <g clip-path="url(#tr-clip-3)">
+    <rect x="562" y="0" width="268" height="176" rx="18" ry="18" fill="#8FA3FF" />
+    <rect x="562" y="0" width="268" height="176" fill="url(#tr-glow-3)" />
+    <rect x="442" y="0" width="100" height="176" fill="url(#tr-sheen)" class="s3" />
+  </g>
+  <rect x="563" y="1" width="266" height="174" rx="17" ry="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1" />
+  <rect x="582" y="22" width="8" height="8" rx="1.5" fill="#0A1640" />
+  <text x="598" y="31" class="lbl-dark">{{ hello.label }}</text>
+  <text x="582" y="100" class="title-navy">{{ hello.title }}</text>
+  {% for line in hello_sub %}
+  <text x="582" y="{{ 132 + loop.index0 * 19 }}" class="sub-navy">{{ line }}</text>
+  {% endfor %}
+</svg>
