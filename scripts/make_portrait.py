@@ -1,9 +1,11 @@
-"""Generate a stylized cobalt-blue & deep-navy halftone dot portrait on cream
-from assets/source/photo.{jpg,jpeg,png,webp}, saved as base64 in data/portrait_b64.txt.
+"""Generate a clean, low-grain cobalt-blue & deep-navy halftone dot portrait
+on a light cream background from assets/source/photo.{jpg,jpeg,png,webp},
+saved as base64 in data/portrait_b64.txt.
 
-Not a raw photo: renders a crisp geometric halftone artwork that matches
-the hero card's #0B3DFF / #0A1640 / #FAF8F3 palette while keeping the
-subject clearly recognizable.
+Tuned for:
+- Lighter, airy background (soft radial studio fade so dark wall doesn't dominate)
+- Strong face contrast (S-curve + unsharp mask)
+- Less grain (cleaner 48x48 halftone grid with smooth anti-aliased dots)
 """
 from __future__ import annotations
 
@@ -18,11 +20,12 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "assets" / "source"
 OUT_B64 = ROOT / "data" / "portrait_b64.txt"
-OUT_PREVIEW = SOURCE_DIR / "portrait_final_crop.jpg"
+OUT_PREVIEW = SOURCE_DIR / "portrait_final_crop.png"
 
-SIZE = 400      # crisp retina resolution inside 232x232 hero frame, compact PNG
-DOT_GRID = 68   # 68x68 halftone dots — unmistakably recognizable, unmistakably stylized
-BG_CREAM = (248, 246, 240)
+SIZE = 440      # anti-aliased supersampling canvas
+RENDER_SS = 2   # 2x supersample for ultra-smooth, grain-free dot edges
+DOT_GRID = 54   # clean, crisp halftone — sharp facial detail, zero moire/grain
+BG_CREAM = (247, 245, 239)
 
 
 def find_photo() -> Path | None:
@@ -40,37 +43,66 @@ def find_photo() -> Path | None:
     return None
 
 
-def render_cobalt_halftone(rgb_img: Image.Image) -> Image.Image:
+def apply_light_studio_fade(gray_arr: np.ndarray) -> np.ndarray:
+    """Gently lift the outer studio wall toward bright cream without cutting hair."""
+    h, w = gray_arr.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    # Elliptical studio spotlight centered slightly low to keep full head & shoulders
+    nx = (xx / w - 0.50) / 0.39
+    ny = (yy / h - 0.56) / 0.46
+    d = np.sqrt(nx * nx + ny * ny)
+    # Smoothly fade outer wall (d > 0.62) up to near-white by d = 1.06
+    fade = np.clip((d - 0.62) / (1.06 - 0.62), 0.0, 1.0)
+    fade = fade * fade * (3.0 - 2.0 * fade)  # smoothstep
+    # Lift outer wall cleanly toward cream
+    return gray_arr * (1.0 - 0.92 * fade) + 1.0 * (0.92 * fade)
+
+
+def render_clean_halftone(rgb_img: Image.Image) -> Image.Image:
     cropped = ImageOps.fit(rgb_img, (SIZE, SIZE), method=Image.LANCZOS, centering=(0.52, 0.36))
     gray = cropped.convert("L")
-    gray = ImageEnhance.Contrast(gray).enhance(1.16)
-    gray = gray.filter(ImageFilter.UnsharpMask(radius=2.0, percent=135, threshold=2))
+    gray = ImageEnhance.Brightness(gray).enhance(1.12)
+    gray = ImageEnhance.Contrast(gray).enhance(1.32)
+    gray = gray.filter(ImageFilter.GaussianBlur(radius=0.8))  # reduce sensor grain
+    gray = gray.filter(ImageFilter.UnsharpMask(radius=2.2, percent=145, threshold=4))
 
     small = gray.resize((DOT_GRID, DOT_GRID), Image.LANCZOS)
     arr = np.asarray(small, dtype=np.float32) / 255.0
-    darkness = 1.0 - np.power(arr, 0.90)
 
-    canvas = Image.new("RGB", (SIZE, SIZE), BG_CREAM)
+    # Gentle S-curve for stronger face contrast
+    arr = np.clip((arr - 0.5) * 1.28 + 0.52, 0.0, 1.0)
+    arr = apply_light_studio_fade(arr)
+
+    darkness = np.power(np.clip(1.0 - arr, 0.0, 1.0), 1.10)
+
+    hi_size = SIZE * RENDER_SS
+    canvas = Image.new("RGB", (hi_size, hi_size), BG_CREAM)
     draw = ImageDraw.Draw(canvas)
-    step = SIZE / DOT_GRID
-    max_r = step * 0.50
+    step = hi_size / DOT_GRID
+    max_r = step * 0.47
 
     for row in range(DOT_GRID):
         for col in range(DOT_GRID):
             val = float(darkness[row, col])
-            r = max_r * float(np.sqrt(max(0.0, val)))
-            if r < 0.35:
+            if val < 0.04:
                 continue
+            r = max_r * float(np.sqrt(val))
             cx = (col + 0.5) * step
             cy = (row + 0.5) * step
-            # Smooth cobalt (#0B3DFF) -> deep navy (#0A1640) duotone ramp
-            t = min(1.0, val * 1.15)
-            cr = int(11 * (1.0 - t) + 10 * t)
-            cg = int(61 * (1.0 - t) + 22 * t)
-            cb = int(255 * (1.0 - t) + 64 * t)
+            # Soft periwinkle (light midtones) -> royal blue -> deep navy (hair/eyes)
+            if val < 0.45:
+                t = val / 0.45
+                cr = int(143 * (1.0 - t) + 11 * t)
+                cg = int(163 * (1.0 - t) + 61 * t)
+                cb = int(255 * (1.0 - t) + 255 * t)
+            else:
+                t = min(1.0, (val - 0.45) / 0.55)
+                cr = int(11 * (1.0 - t) + 10 * t)
+                cg = int(61 * (1.0 - t) + 22 * t)
+                cb = int(255 * (1.0 - t) + 64 * t)
             draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(cr, cg, cb))
 
-    return canvas
+    return canvas.resize((SIZE, SIZE), Image.LANCZOS)
 
 
 def main() -> int:
@@ -80,11 +112,11 @@ def main() -> int:
         return 0
 
     rgb = Image.open(photo).convert("RGB")
-    art = render_cobalt_halftone(rgb)
-    art.save(OUT_PREVIEW, format="JPEG", quality=90, optimize=True)
+    art = render_clean_halftone(rgb)
+    art.save(OUT_PREVIEW, format="PNG", optimize=True)
 
-    # Quantize to 16-color indexed PNG for razor-sharp dots & compact base64 (< 95 KB)
-    art_q = art.quantize(colors=16, method=Image.Quantize.MEDIANCUT)
+    # Compact 32-color indexed PNG for razor-smooth, low-grain dots under 200 KB total SVG
+    art_q = art.quantize(colors=32, method=Image.Quantize.MEDIANCUT)
     buf = io.BytesIO()
     art_q.save(buf, format="PNG", optimize=True)
     raw = buf.getvalue()
@@ -92,7 +124,7 @@ def main() -> int:
 
     OUT_B64.parent.mkdir(parents=True, exist_ok=True)
     OUT_B64.write_text(b64, encoding="ascii")
-    print(f"Wrote {OUT_B64} ({SIZE}x{SIZE} PNG-16 halftone {DOT_GRID}x{DOT_GRID}, {len(raw)/1024:.1f} KB raw, {len(b64)/1024:.1f} KB b64)")
+    print(f"Wrote {OUT_B64} ({SIZE}x{SIZE} PNG-32 halftone {DOT_GRID}x{DOT_GRID}, {len(raw)/1024:.1f} KB raw, {len(b64)/1024:.1f} KB b64)")
     return 0
 
 
